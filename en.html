@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SanGengDaYu Studio | 三更大雨工作室</title>
+<link rel="icon" href="SanGengDaYu-symbol.png">
+<meta name="description" content="Independent game studio · Midnight rain. Worlds built by lamplight.">
+<style>
+*{box-sizing:border-box}
+body{background:#071622;color:ivory;margin:0;font-family:Arial,"Microsoft YaHei",sans-serif}
+.scene{position:fixed;inset:0;z-index:-1;background:url(night.png) 68% 50%/cover;image-rendering:pixelated}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#031322ef,transparent 68%),linear-gradient(#03142585,transparent 21%,transparent 73%,#02111ed9)}
+.page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:0 6vw}
+header,footer,nav,button,.brand{display:flex;align-items:center;gap:14px}
+header,footer{justify-content:space-between;padding:4vh 0}
+.brand{font:600 19px Georgia,serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+nav{font-size:14px;gap:12px}nav a{padding:12px 4px}nav [aria-current]{color:#ffda95}
+button{background:none;border:0;font:inherit;padding:0}
+main{margin:48px 0 48px 3vw}
+small{display:flex;align-items:center;gap:15px;color:#ffda95;font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+small:before{content:"";width:36px;border-top:1px solid}
+h1{font:600 clamp(58px,7.6vw,142px)/1.15 "Songti SC",SimSun,serif;letter-spacing:.11em;margin:26px 0 12px}
+:lang(en) h1{font:normal 6.7vw Georgia;letter-spacing:-.055em}
+h2{font:normal clamp(18px,2vw,34px) Georgia,SimSun,serif;letter-spacing:.12em;margin:0}
+p{color:#dae6eb;line-height:1.8;margin:28px 0;font-size:17px}
+.cta{background:#ffdb99;color:#102132;padding:15px 24px;border-radius:3px;gap:28px;font-weight:600}
+.cta:hover{background:#fff0cb}a:hover,button:not(.cta):hover{color:#ffd384}
+footer{border-top:1px solid #ffffff38;color:#ccdadf;font-size:13px;letter-spacing:.04em;padding:25px 0}
+dialog{background:#0c2332;color:ivory;border:1px solid #73949a;padding:46px 32px 32px;width:min(92vw,450px);border-radius:6px}
+dialog::backdrop{background:#020e1bb5;backdrop-filter:blur(6px)}
+dialog a{font:clamp(16px,4.8vw,22px) Georgia;color:#ffdb99;text-decoration:underline;text-underline-offset:5px}
+#copy{margin-top:24px;font-size:14px;padding:10px 14px;border:1px solid #78939d}
+.close{position:absolute;right:14px;top:9px;font-size:28px;padding:4px}
+@media(max-aspect-ratio: 6/5){
+.scene{background-position:96% center}
+.scene:after{background:linear-gradient(#02111e88,transparent 24%,#04162844 41%,#031321f5 76%)}
+main{margin:36vh 0 34px}h1{font-size:13vw}:lang(en) h1{font-size:13vw}
+p{font-size:15px;margin:19px 0}small{letter-spacing:.16em}
+.brand{font-size:16px;gap:7px}footer{font-size:12px;flex-wrap:wrap;padding:16px 0}
+}
+@media(max-aspect-ratio: 3/4){
+.scene{background-position:85% top;background-size:auto 69vh;background-repeat:no-repeat}
+.brand{font-size:14px}nav{gap:5px}header{padding:22px 0}
+}
+@media(min-aspect-ratio: 21/10){.scene{background-size:100% 100%}}
+
+.scene{image-rendering:auto;background-position:63% center}
+.scene:after{background:linear-gradient(90deg,#071932aa,transparent 60%),linear-gradient(#07193277,transparent 20%,transparent 75%,#061329b0)}
+h1:lang(zh-CN){font:normal 8.4vw/1.1 STXingkai,"STXinwei",KaiTi,serif;letter-spacing:.025em;margin:22px 0 10px -.05em}
+main p{font:normal clamp(19px,1.8vw,36px)/1.7 STKaiti,KaiTi,serif;letter-spacing:.14em;color:#fff5df;margin:32px 0}
+main p:lang(en){font:italic 1.5vw Georgia;letter-spacing:0;max-width:32vw}
+.cta{color:#ffe3ad;background:transparent;border-bottom:1px solid #ffdb99aa;padding:10px 0;font:18px STKaiti,Georgia,serif;letter-spacing:.12em}
+.cta:hover{background:transparent;color:white}
+footer{border:0}
+nav,header{ text-shadow:0 1px 6px #001128}
+#sound{display:flex;gap:9px;align-items:center;padding:10px}
+#sound:before{content:'≋';font:24px Georgia}
+#sound[aria-pressed=true]{color:#ffdb99}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-aspect-ratio:6/5){
+.scene{background-size:auto 63svh;background-position:76% top;background-repeat:no-repeat}
+.scene:after{background:linear-gradient(#05152ba0,transparent 16%,transparent 36%,#091b3477 47%,#081a30 63%,#071424)}
+main{margin:40svh 0 20px;text-align:center}
+small{justify-content:center;font-size:11px}small:before{display:none}
+h1:lang(zh-CN){font-size:16vw;margin:14px auto 4px}
+main p,main p:lang(en){font-size:clamp(16px,4.6vw,24px);max-width:90%;margin:20px auto;letter-spacing:.07em}
+.cta{margin:auto;font-size:16px}footer{justify-content:center}
+footer span{display:none}header{padding:12px 0}.brand{font-size:13px;gap:4px}
+nav{font-size:12px;gap:3px}#sound{padding:6px}#sound span{display:none}
+}
+.brand{width:clamp(148px,18vw,244px);margin-left:-1.3%;mix-blend-mode:screen}
+.brand img{width:100%;height:auto;filter:url(#ink)}
+@media(max-width:520px){.brand{width:44vw;margin-left:-3vw}}
+@media(max-height:520px){.brand{max-width:148px}}
+</style>
+<div class="scene"><canvas aria-hidden="true"></canvas></div>
+<div class="page">
+<svg width='0' height='0' style='position:absolute' aria-hidden='true'><filter id='ink' color-interpolation-filters='sRGB'><feComponentTransfer><feFuncR type='linear' slope='1.08' intercept='-0.08'/><feFuncG type='linear' slope='1.18' intercept='-0.18'/><feFuncB type='linear' slope='1.34' intercept='-0.34'/></feComponentTransfer></filter></svg><header>
+<div class="brand"><img src="SanGengDaYu-E2.png" width="1780" height="760" alt="三更大雨 SanGengDaYu"></div>
+<nav><button id="sound" aria-pressed="false"><span></span></button><a href="index.html" lang="zh-CN" >中文</a> / <a href="en.html" lang="en" aria-current="page">EN</a></nav>
+</header>
+<main><small>Independent game studio</small><h1>SanGengDaYu</h1><h2>三更大雨工作室</h2><p>Midnight rain. Worlds built by lamplight.</p>
+<button class="cta" onclick="document.querySelector('dialog').showModal()">Get in touch <span aria-hidden="true">↗</span></button></main>
+<footer><span>© SanGengDaYu Studio</span><a href="mailto:contact@sangengdayu.com">contact@sangengdayu.com</a></footer>
+</div>
+<dialog aria-labelledby="heading"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2 id="heading">Get in touch</h2><p>For questions about our games, press inquiries or partnerships, email us with a short introduction.</p>
+<a href="mailto:contact@sangengdayu.com">contact@sangengdayu.com</a>
+<button id="copy" aria-live="polite" data-ok="Copied" data-fail="Select the address above to copy it">Copy email</button>
+</dialog>
+<script>
+const b=document.querySelector('#copy')
+b.onclick=async()=>{try{await navigator.clipboard.writeText('contact@sangengdayu.com'); b.textContent=b.dataset.ok}catch{b.textContent=b.dataset.fail}}
+
+const sound=document.querySelector('#sound'),zh=document.documentElement.lang==='zh-CN'
+let audio
+function label(on){
+ const t=zh?(on?'关闭雨声':'听雨'):(on?'Mute':'Listen')
+ sound.setAttribute('aria-pressed',on)
+ sound.setAttribute('aria-label',t)
+ sound.querySelector('span').textContent=t
+}
+label(false)
+sound.onclick=async()=>{
+ if(!audio){
+  audio=new AudioContext()
+  const buf=audio.createBuffer(2,audio.sampleRate*6,audio.sampleRate)
+  for(let c=0;c<2;c++){
+   const out=buf.getChannelData(c)
+   let slow=0
+   for(let i=0;i<out.length;i++){
+    slow=slow*.973+(Math.random()-.5)*.21
+    out[i]=slow*.18+(Math.random()-.5)*.029
+   }
+  }
+  const src=audio.createBufferSource()
+  src.buffer=buf;src.loop=true;src.connect(audio.destination);src.start()
+ }
+ if(sound.getAttribute('aria-pressed')==='true'){await audio.suspend();label(false)}
+ else {await audio.resume();label(true);drop()}
+}
+function drop(){
+ if(audio?.state!=='running')return
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime,f=465+Math.random()*390
+ o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.65,t+.065)
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.026,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.28)
+ o.connect(g).connect(audio.destination);o.start();o.stop(t+.3)
+}
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d')
+let w,h,left,topY,prev=-1
+function resize(){
+ const tall=matchMedia('(max-aspect-ratio:6/5)').matches
+ cv.width=cv.clientWidth;cv.height=cv.clientHeight
+ h=tall?cv.height*.63:Math.max(cv.height,cv.width*937/1672)
+ w=h*1672/937;left=(cv.width-w)*(tall?.76:.63);topY=tall?0:(cv.height-h)/2
+}
+resize();addEventListener('resize',resize)
+function paint(t){
+ ctx.clearRect(0,0,cv.width,cv.height)
+ const i=Math.floor(t/3400),u=(t%3400)/3400
+ if(prev!==i){drop();prev=i}
+ const x=left+w*[.54,.417,.636,.326][i%4],y=topY+h*[.798,.886,.92,.734][i%4]
+ for(const a of [u,u-.13]){
+ if(a<=0)continue
+ ctx.strokeStyle='rgba(234,243,255,'+(.4*(1-a)**2)+')'
+ ctx.beginPath();ctx.ellipse(x,y,w*.066*a,h*.016*a,0,0,Math.PI*2);ctx.stroke()
+ }
+ const X=left+w*.64,Y=topY+h*.395,R=.067*w
+ const glow=ctx.createRadialGradient(X,Y,0,X,Y,R)
+ glow.addColorStop(0,'rgba(255,188,86,'+(.17+.09*Math.sin(t/920))+')')
+ glow.addColorStop(1,'rgba(255,180,70,0)')
+ ctx.fillStyle=glow;ctx.fillRect(X-R,Y-R,R*2,R*2)
+ requestAnimationFrame(paint)
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(paint)
+else setInterval(drop,3400)
+</script></html>
