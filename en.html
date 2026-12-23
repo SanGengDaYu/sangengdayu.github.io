@@ -53,9 +53,6 @@ main p:lang(en){font:italic 1.5vw Georgia;letter-spacing:0;max-width:32vw}
 .cta:hover{background:transparent;color:white}
 footer{border:0}
 nav,header{ text-shadow:0 1px 6px #001128}
-#sound{display:flex;gap:9px;align-items:center;padding:10px}
-#sound:before{content:'≋';font:24px Georgia}
-#sound[aria-pressed=true]{color:#ffdb99}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 @media(max-aspect-ratio:6/5){
 .scene{background-size:auto 63svh;background-position:76% top;background-repeat:no-repeat}
@@ -66,7 +63,7 @@ h1:lang(zh-CN){font-size:16vw;margin:14px auto 4px}
 main p,main p:lang(en){font-size:clamp(16px,4.6vw,24px);max-width:90%;margin:20px auto;letter-spacing:.07em}
 .cta{margin:auto;font-size:16px}footer{justify-content:center}
 footer span{display:none}header{padding:12px 0}.brand{font-size:13px;gap:4px}
-nav{font-size:12px;gap:3px}#sound{padding:6px}#sound span{display:none}
+nav{font-size:12px;gap:3px}
 }
 .brand{width:clamp(148px,18vw,244px);margin-left:-1.3%;mix-blend-mode:screen}
 .brand img{width:100%;height:auto;filter:url(#ink)}
@@ -77,7 +74,7 @@ nav{font-size:12px;gap:3px}#sound{padding:6px}#sound span{display:none}
 <div class="page">
 <svg width='0' height='0' style='position:absolute' aria-hidden='true'><filter id='ink' color-interpolation-filters='sRGB'><feComponentTransfer><feFuncR type='linear' slope='1.08' intercept='-0.08'/><feFuncG type='linear' slope='1.18' intercept='-0.18'/><feFuncB type='linear' slope='1.34' intercept='-0.34'/></feComponentTransfer></filter></svg><header>
 <div class="brand"><img src="SanGengDaYu-E2.png" width="1780" height="760" alt="三更大雨 SanGengDaYu"></div>
-<nav><button id="sound" aria-pressed="false"><span></span></button><a href="index.html" lang="zh-CN" >中文</a> / <a href="en.html" lang="en" aria-current="page">EN</a></nav>
+<nav><a href="index.html" lang="zh-CN" >中文</a> / <a href="en.html" lang="en" aria-current="page">EN</a></nav>
 </header>
 <main><small>Independent game studio</small><h1>SanGengDaYu</h1><h2>三更大雨工作室</h2><p>Midnight rain. Worlds built by lamplight.</p>
 <button class="cta" onclick="document.querySelector('dialog').showModal()">Get in touch <span aria-hidden="true">↗</span></button></main>
@@ -92,42 +89,8 @@ nav{font-size:12px;gap:3px}#sound{padding:6px}#sound span{display:none}
 const b=document.querySelector('#copy')
 b.onclick=async()=>{try{await navigator.clipboard.writeText('contact@sangengdayu.com'); b.textContent=b.dataset.ok}catch{b.textContent=b.dataset.fail}}
 
-const sound=document.querySelector('#sound'),zh=document.documentElement.lang==='zh-CN'
-let audio
-function label(on){
- const t=zh?(on?'关闭雨声':'听雨'):(on?'Mute':'Listen')
- sound.setAttribute('aria-pressed',on)
- sound.setAttribute('aria-label',t)
- sound.querySelector('span').textContent=t
-}
-label(false)
-sound.onclick=async()=>{
- if(!audio){
-  audio=new AudioContext()
-  const buf=audio.createBuffer(2,audio.sampleRate*6,audio.sampleRate)
-  for(let c=0;c<2;c++){
-   const out=buf.getChannelData(c)
-   let slow=0
-   for(let i=0;i<out.length;i++){
-    slow=slow*.973+(Math.random()-.5)*.21
-    out[i]=slow*.18+(Math.random()-.5)*.029
-   }
-  }
-  const src=audio.createBufferSource()
-  src.buffer=buf;src.loop=true;src.connect(audio.destination);src.start()
- }
- if(sound.getAttribute('aria-pressed')==='true'){await audio.suspend();label(false)}
- else {await audio.resume();label(true);drop()}
-}
-function drop(){
- if(audio?.state!=='running')return
- const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime,f=465+Math.random()*390
- o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.65,t+.065)
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.026,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.28)
- o.connect(g).connect(audio.destination);o.start();o.stop(t+.3)
-}
 const cv=document.querySelector('canvas'),ctx=cv.getContext('2d')
-let w,h,left,topY,prev=-1
+let w,h,left,topY
 function resize(){
  const tall=matchMedia('(max-aspect-ratio:6/5)').matches
  cv.width=cv.clientWidth;cv.height=cv.clientHeight
@@ -138,7 +101,6 @@ resize();addEventListener('resize',resize)
 function paint(t){
  ctx.clearRect(0,0,cv.width,cv.height)
  const i=Math.floor(t/3400),u=(t%3400)/3400
- if(prev!==i){drop();prev=i}
  const x=left+w*[.54,.417,.636,.326][i%4],y=topY+h*[.798,.886,.92,.734][i%4]
  for(const a of [u,u-.13]){
  if(a<=0)continue
@@ -153,5 +115,4 @@ function paint(t){
  requestAnimationFrame(paint)
 }
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(paint)
-else setInterval(drop,3400)
 </script></html>
